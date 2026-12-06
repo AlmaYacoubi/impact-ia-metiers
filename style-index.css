@@ -1,0 +1,653 @@
+
+
+
+/* ---------- 1. VARIABLES ET RÉINITIALISATION ---------- */
+
+/* Variables CSS : on déclare la palette une seule fois, puis on la réutilise
+   avec var(--nom). Si on change une couleur ici, tout le site suit. */
+:root {
+  --nuit: #0b1530;          /* bleu nuit : fonds principaux */
+  --nuit-2: #13265a;        /* bleu nuit plus clair */
+  --papier: #f6f4ee;        /* blanc cassé : surfaces */
+  --texte: #1c2540;         /* texte courant */
+  --cyan: #22d3ee;          /* couleur d'accentuation du site */
+  --electrique: #2f6bff;    /* bleu électrique */
+  --orange: #f97316;        /* catégorie 1 : disparition */
+  --bleu: #3b82f6;          /* catégorie 2 : transformation */
+  --violet: #a78bfa;        /* catégorie 3 : émergence */
+}
+
+/* Sélecteur universel (*) : s'applique à TOUS les éléments.
+   box-sizing: border-box inclut padding et bordure dans la largeur déclarée. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;   /* défilement doux vers les ancres */
+}
+
+
+/* ---------- 2. STYLES DE BASE ---------- */
+
+/* Sélecteur d'élément : body */
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--texte);
+  background-color: var(--papier);
+}
+
+h1, h2, h3 {                       /* sélecteur de groupe */
+  font-family: 'Poppins', Arial, sans-serif;
+  line-height: 1.2;
+}
+
+/* Sélecteur de pseudo-élément : surbrillance du texte sélectionné */
+::selection {
+  background-color: var(--cyan);
+  color: var(--nuit);
+}
+
+/* Liens : l'ordre LVHA (link, visited, hover, active) est important */
+a:link    { color: var(--electrique); }
+a:visited { color: #6d4fd6; }
+a:hover   { color: var(--nuit); text-decoration: none; }
+a:active  { color: var(--orange); }
+
+/* Sélecteur d'attribut : tous les liens dont l'adresse commence par « https »
+   (liens externes) reçoivent une petite flèche ↗ ajoutée par ::after */
+a[href^="https"]::after {
+  content: " \2197";
+  font-size: 0.8em;
+}
+
+
+/* ---------- 3. HEADER (BANNIÈRE) ---------- */
+
+/* Sélecteur d'identifiant : #haut est unique dans la page */
+#haut {
+  display: flex;                    /* Flexbox : texte à gauche, image à droite */
+  flex-direction: row;
+  flex-wrap: wrap;                  /* passe à la ligne sur petits écrans */
+  align-items: center;              /* centrage vertical */
+  justify-content: center;
+  gap: 40px;
+  padding: 50px 6% 60px;
+  color: #fff;
+  background-color: var(--nuit);
+  background-image: linear-gradient(135deg, var(--nuit) 0%, var(--nuit-2) 100%);
+  overflow: hidden;
+}
+
+/* Sélecteur descendant : les <div> situés dans #haut qui ont la classe .bandeau-texte */
+#haut .bandeau-texte {
+  flex: 1 1 380px;                  /* flex-grow, flex-shrink, flex-basis */
+  animation: apparition 1s ease-out both;
+}
+
+/* Bloc logo : Flexbox pour aligner l'image et le nom côte à côte */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.logo img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+#haut h1 {
+  font-size: 3rem;
+  margin-bottom: 18px;
+}
+
+/* La classe .accent colore le mot clé du titre en cyan */
+.accent {
+  color: var(--cyan);
+}
+
+.sous-titre {
+  font-size: 1.2rem;
+  max-width: 560px;
+  margin-bottom: 30px;
+  color: #cfd8f3;
+}
+
+/* Accessibilité : contour visible lors de la navigation au clavier (touche Tab) */
+a:focus-visible {
+  outline: 3px solid var(--electrique);
+  outline-offset: 3px;
+}
+
+nav a:focus-visible,
+footer a:focus-visible,
+.bouton:focus-visible {
+  outline-color: var(--cyan);   /* cyan : visible sur les fonds sombres */
+}
+
+/* Bouton d'appel à l'action */
+.bouton {
+  display: inline-block;
+  padding: 14px 30px;
+  border-radius: 40px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--nuit);
+  background-color: var(--cyan);
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.35);
+  transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+  animation: pulsation 2.5s ease-in-out infinite;
+}
+
+/* Les pseudo-classes de lien sont redéfinies pour que le bouton garde sa couleur */
+.bouton:link,
+.bouton:visited { color: var(--nuit); }
+
+.bouton:hover {
+  background-color: #fff;
+  transform: translateY(-4px) scale(1.04);   /* transform : déplacement + agrandissement */
+  box-shadow: 0 14px 30px rgba(34, 211, 238, 0.5);
+}
+
+.bouton:active {
+  transform: translateY(0) scale(0.98);
+  color: var(--nuit);
+}
+
+/* Illustration de la bannière */
+#haut figure {
+  flex: 1 1 340px;
+  max-width: 520px;
+  animation: flottement 6s ease-in-out infinite;
+}
+
+#haut figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  transition: transform 0.5s;
+}
+
+#haut figure img:hover {
+  transform: scale(1.04);            /* zoom léger de l'image au survol */
+}
+
+
+/* ---------- 4. NAVIGATION (FLEXBOX) ---------- */
+
+nav {
+  position: sticky;                  /* reste visible en haut lors du défilement */
+  top: 0;
+  z-index: 10;
+  background-color: rgba(11, 21, 48, 0.96);
+  border-bottom: 3px solid var(--cyan);
+}
+
+/* Sélecteur d'enfant direct (>) : seulement le <ul> placé directement dans <nav> */
+nav > ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  padding: 8px 4%;
+}
+
+/* Sélecteur descendant : les liens situés dans nav */
+nav a {
+  position: relative;
+  display: block;
+  padding: 10px 18px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  border-radius: 8px;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+/* Les liens de navigation gardent leur couleur même après visite */
+nav a:link,
+nav a:visited { color: #fff; }
+
+/* Pseudo-élément ::after : un trait qui s'étire sous le lien au survol */
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  bottom: 4px;
+  width: 0;
+  height: 3px;
+  background-color: var(--cyan);
+  transition: width 0.3s;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+nav a:hover::after { width: calc(100% - 36px); }
+
+/* Combinaison de deux classes : lien de la page courante */
+nav a.actif.courant { color: var(--cyan); }
+
+/* Un petit repère coloré devant chaque catégorie (sélecteurs de pseudo-classe + classe) */
+nav li:nth-child(2) a { border-left: 4px solid var(--orange); }
+nav li:nth-child(3) a { border-left: 4px solid var(--bleu); }
+nav li:nth-child(4) a { border-left: 4px solid var(--violet); }
+
+
+/* ---------- 5. SECTION « PRÉSENTATION » ---------- */
+
+/* Conteneur centré commun aux sections de la page */
+.conteneur {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 70px 5%;
+}
+
+/* Sélecteur d'identifiant : #presentation */
+#presentation {
+  scroll-margin-top: 70px;           /* évite que la nav sticky cache le titre */
+}
+
+/* Titres de section : un trait décoratif ajouté après avec ::after */
+.conteneur h2 {
+  font-size: 2.2rem;
+  margin-bottom: 24px;
+  color: var(--nuit);
+}
+
+.conteneur h2::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 5px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background-color: var(--cyan);
+  transition: width 0.4s;
+}
+
+.conteneur h2:hover::after { width: 140px; }
+
+/* Sélecteur de frère adjacent (+) : le paragraphe qui suit directement le h2 */
+.conteneur h2 + p {
+  max-width: 850px;
+  margin-bottom: 20px;
+}
+
+/* Pseudo-élément ::first-letter : lettrine du premier paragraphe */
+#presentation .intro::first-letter {
+  float: left;
+  margin: 4px 10px 0 0;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--electrique);
+}
+
+/* Liste des 5 idées clés : Flexbox + retour à la ligne */
+.points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 36px 0;
+  counter-reset: point;              /* compteur CSS pour numéroter automatiquement */
+}
+
+.point {
+  flex: 1 1 300px;                   /* 3 par ligne sur grand écran, 1 sur mobile */
+  padding: 26px;
+  background-color: #fff;
+  border-radius: 16px;
+  border-top: 5px solid var(--cyan);
+  box-shadow: 0 6px 20px rgba(11, 21, 48, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.point:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 34px rgba(11, 21, 48, 0.18);
+}
+
+.point h3 {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+  color: var(--nuit);
+}
+
+.point h3::before {
+  counter-increment: point;
+  content: counter(point, decimal-leading-zero) " ";
+  color: var(--electrique);
+}
+
+/* Sélecteur combinant deux classes : la carte mise en avant */
+.point.vedette {
+  background-color: var(--nuit);
+  color: #e6ecff;
+  border-top-color: var(--orange);
+}
+
+.point.vedette h3,
+.point.vedette h3::before { color: var(--cyan); }
+
+/* Chiffres repères : une rangée Flexbox de 4 blocs */
+.chiffres {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.chiffres figure {
+  flex: 1 1 200px;
+  padding: 22px 16px;
+  text-align: center;
+  color: #fff;
+  background-image: linear-gradient(135deg, var(--nuit), var(--electrique));
+  border-radius: 16px;
+  transition: transform 0.3s;
+}
+
+.chiffres figure:hover { transform: scale(1.05); }
+
+.chiffres strong {
+  display: block;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 2.4rem;
+  color: var(--cyan);
+}
+
+.chiffres figcaption {
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.source-note {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: #55608a;
+}
+
+
+/* ---------- 6. SECTION « LES TROIS CATÉGORIES » : LE TABLEAU ---------- */
+
+/* Sélecteur « tout sauf » (:not) : le trait sous le titre est bleu électrique
+   dans toutes les zones .conteneur sauf #presentation (qui garde le cyan). */
+.conteneur:not(#presentation) h2::after { background-color: var(--electrique); }
+
+#categories {
+  background-color: #ebe8de;
+  max-width: none;                   /* le fond occupe toute la largeur */
+}
+
+#categories .contenu-section {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;         /* fusionne les bordures des cellules */
+  background-color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(11, 21, 48, 0.12);
+}
+
+caption {
+  padding-bottom: 12px;
+  text-align: left;
+  font-style: italic;
+  color: #55608a;
+}
+
+thead th {
+  padding: 18px 16px;
+  text-align: left;
+  color: #fff;
+  background-color: var(--nuit);
+}
+
+td {
+  padding: 22px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid #e3e6f1;
+}
+
+/* Pseudo-classe structurelle : une ligne sur deux est légèrement colorée */
+tbody tr:nth-child(even) { background-color: #f6f8fd; }
+
+tbody tr {
+  transition: background-color 0.3s;
+}
+
+tbody tr:hover { background-color: #e6f7fb; }
+
+/* Dernière ligne : pas de bordure */
+tbody tr:last-child td { border-bottom: none; }
+
+/* La première cellule de chaque ligne reçoit la couleur de la catégorie.
+   On combine un sélecteur de classe et un sélecteur d'élément (td.cat-...) */
+td.cat-disparition     { border-left: 8px solid var(--orange); }
+td.cat-transformation  { border-left: 8px solid var(--bleu); }
+td.cat-emergence       { border-left: 8px solid var(--violet); }
+
+td strong {
+  display: block;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 1.1rem;
+  color: var(--nuit);
+}
+
+/* Liste d'exemples dans la cellule : la 1re puce est mise en valeur */
+td ul {
+  padding-left: 18px;
+}
+
+td li:first-child { font-weight: 700; }
+
+/* Bouton-lien dans le tableau */
+a.bouton-table {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #fff;
+  background-color: var(--nuit);
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+a.bouton-table:link,
+a.bouton-table:visited { color: #fff; }
+
+a.bouton-table:hover {
+  background-color: var(--electrique);
+  transform: translateX(6px);
+}
+
+a.bouton-table:active { background-color: var(--orange); }
+
+
+/* ---------- 7. FOOTER (FLEXBOX) ---------- */
+
+footer {
+  color: #cfd8f3;
+  background-color: var(--nuit);
+  border-top: 5px solid var(--cyan);
+}
+
+/* Sélecteur descendant + classe : les colonnes sont alignées par Flexbox */
+footer .colonnes {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 36px;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 50px 5% 30px;
+}
+
+footer .colonne {
+  flex: 1 1 250px;
+}
+
+footer h2 {
+  margin-bottom: 14px;
+  font-size: 1.15rem;
+  color: var(--cyan);
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer li {
+  margin-bottom: 8px;
+}
+
+footer a:link,
+footer a:visited { color: #fff; }
+footer a:hover   { color: var(--cyan); }
+
+footer .colonne p {
+  font-size: 0.95rem;
+}
+
+/* Barre de bas de page, centrée avec Flexbox */
+footer .bas {
+  display: flex;
+  justify-content: center;
+  padding: 18px 5%;
+  font-size: 0.88rem;
+  text-align: center;
+  background-color: #070d20;
+}
+
+
+/* ---------- 8. ANIMATIONS (@keyframes) ---------- */
+
+/* Apparition progressive : le contenu monte légèrement en devenant visible */
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Flottement lent de l'illustration de la bannière */
+@keyframes flottement {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* Légère pulsation du bouton principal */
+@keyframes pulsation {
+  0%   { box-shadow: 0 8px 24px rgba(34, 211, 238, 0.35); }
+  50%  { box-shadow: 0 8px 34px rgba(34, 211, 238, 0.75); }
+  100% { box-shadow: 0 8px 24px rgba(34, 211, 238, 0.35); }
+}
+
+/* Les sections principales apparaissent au chargement de la page */
+.conteneur h2,
+.points {
+  animation: apparition 0.9s ease-out both;
+}
+
+/* Accessibilité : on coupe les animations si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ---------- 9. RESPONSIVE DESIGN (MEDIA QUERIES) ---------- */
+
+/* Tablette : écrans jusqu'à 1024 px */
+@media screen and (max-width: 1024px) {
+  #haut h1 { font-size: 2.5rem; }
+  #haut { gap: 30px; padding: 40px 5% 50px; }
+  .conteneur { padding: 55px 5%; }
+}
+
+/* Petite tablette / grand smartphone : jusqu'à 768 px */
+@media screen and (max-width: 768px) {
+  body { font-size: 1rem; }
+
+  #haut { flex-direction: column; text-align: center; }
+  #haut .bandeau-texte { flex-basis: auto; }
+  .logo { justify-content: center; }
+  .sous-titre { margin-left: auto; margin-right: auto; }
+  #haut h1 { font-size: 2.1rem; }
+
+  /* La navigation passe en colonne : chaque lien occupe toute la largeur */
+  nav > ul { flex-direction: column; align-items: stretch; }
+  nav a { text-align: center; }
+  nav a::after { display: none; }
+
+  .conteneur h2 { font-size: 1.8rem; }
+
+  /* ===== Le tableau devient une suite de « fiches » lisibles sur mobile ===== */
+  table, thead, tbody, tr, th, td { display: block; }
+  thead { display: none; }             /* les en-têtes sont remplacés par data-label */
+  caption { display: block; }          /* la légende occupe toute la largeur */
+
+  tbody tr {
+    margin-bottom: 18px;
+    border-bottom: 3px solid var(--cyan);
+  }
+
+  td { border-bottom: 1px solid #e3e6f1; }
+
+  /* attr(data-label) affiche le nom de la colonne avant chaque cellule */
+  td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--electrique);
+  }
+
+  td.cat-disparition,
+  td.cat-transformation,
+  td.cat-emergence { border-left-width: 8px; }
+
+  .chiffres figure { flex-basis: 140px; }
+}
+
+/* Smartphone : jusqu'à 480 px */
+@media screen and (max-width: 480px) {
+  #haut h1 { font-size: 1.7rem; }
+  .sous-titre { font-size: 1.05rem; }
+  .conteneur { padding: 40px 5%; }
+  .point { padding: 20px; }
+  .bouton { padding: 12px 22px; }
+  .chiffres strong { font-size: 2rem; }
+}

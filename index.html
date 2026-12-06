@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Encodage UTF-8 : indispensable pour afficher correctement les accents -->
+  <meta charset="UTF-8">
+  <!-- Viewport : adapte la page à la largeur des écrans de smartphone -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Site statique sur l'impact de l'intelligence artificielle sur les métiers : métiers menacés, métiers en transformation et nouveaux métiers.">
+  <title>IA &amp; Métiers — L'impact de l'intelligence artificielle sur l'emploi</title>
+
+  <!-- Icône de l'onglet du navigateur -->
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+
+  <!-- Feuille de style exclusive à la page d'accueil -->
+  <link rel="stylesheet" href="css/style-index.css">
+</head>
+
+<body>
+
+  <!-- =================== HEADER : BANNIÈRE =================== -->
+  <header id="haut">
+    <div class="bandeau-texte">
+      <!-- Identité textuelle + logo -->
+      <p class="logo">
+        <img src="images/logo.svg" alt="Logo du site IA et Métiers">
+        <span>IA &amp; Métiers</span>
+      </p>
+
+      <h1>L'impact de l'<span class="accent">intelligence artificielle</span> sur les métiers</h1>
+
+      <p class="sous-titre">
+        Quelles professions sont menacées, lesquelles évoluent et quelles opportunités
+        apparaissent ? Explorez trois facettes d'une même transformation du travail.
+      </p>
+
+      <!-- Bouton qui mène à la section contenant le tableau des catégories -->
+      <a class="bouton" href="#categories">Découvrir les catégories</a>
+    </div>
+
+    <figure>
+      <img src="images/hero.svg" alt="Une puce d'intelligence artificielle reliée à trois icônes : un document barré, deux cercles qui s'associent et une jeune pousse">
+    </figure>
+  </header>
+
+  <!-- =================== NAVIGATION PRINCIPALE =================== -->
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a class="actif courant" href="index.html">Accueil</a></li>
+      <li><a href="disparition.html">Métiers menacés</a></li>
+      <li><a href="transformation.html">Métiers en transformation</a></li>
+      <li><a href="emergence.html">Nouveaux métiers</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- =================== SECTION : PRÉSENTATION GÉNÉRALE =================== -->
+    <section id="presentation" class="conteneur">
+      <h2>L'IA, un nouvel acteur du monde du travail</h2>
+
+      <p class="intro">
+        Depuis la fin de 2022, les outils d'intelligence artificielle générative sont sortis des laboratoires
+        pour entrer dans les bureaux, les hôpitaux, les salles de classe et les studios de développement.
+        Cette technologie ne se contente plus de calculer : elle rédige, traduit, résume, reconnaît des images
+        et produit du code. Elle modifie la manière dont on travaille, et donc les métiers eux-mêmes.
+      </p>
+      <p>
+        Il faut pourtant éviter les raccourcis. Les études sérieuses distinguent l'<strong>automatisation de
+        certaines tâches</strong> de la <strong>disparition complète d'un métier</strong> : un métier est un
+        ensemble de tâches, et l'IA n'en prend en charge qu'une partie. Voici les cinq idées qui structurent ce site.
+      </p>
+
+      <!-- Cinq idées clés, disposées avec Flexbox -->
+      <div class="points">
+        <article class="point">
+          <h3>Une évolution très rapide</h3>
+          <p>Les modèles actuels comprennent le langage naturel, analysent des images et génèrent du texte ou du code.
+             En quelques années, ils sont passés de la recherche à des outils utilisés au quotidien.</p>
+        </article>
+
+        <article class="point vedette">
+          <h3>L'automatisation de certaines tâches</h3>
+          <p>Ce sont d'abord les tâches répétitives, codifiables et fondées sur la saisie qui sont automatisées.
+             L'Organisation internationale du travail (OIT) souligne que la plupart des métiers ne sont
+             qu'en partie exposés.</p>
+        </article>
+
+        <article class="point">
+          <h3>La collaboration humain–machine</h3>
+          <p>Dans de nombreux métiers, l'IA propose (une détection, un brouillon, une ligne de code) et la personne
+             vérifie, décide et assume la responsabilité du résultat.</p>
+        </article>
+
+        <article class="point">
+          <h3>L'apparition de nouvelles professions</h3>
+          <p>Concevoir, entraîner, évaluer, auditer et encadrer les systèmes d'IA demande des profils inédits :
+             ingénierie du prompt, éthique, audit d'algorithmes, gouvernance.</p>
+        </article>
+
+        <article class="point">
+          <h3>L'adaptation des compétences</h3>
+          <p>Selon l'enquête du Forum économique mondial (<abbr title="World Economic Forum">WEF</abbr>, 2025),
+             les employeurs estiment que 39 % des compétences d'un travailleur seront transformées ou
+             deviendront obsolètes d'ici 2030. Se former en continu devient une nécessité.</p>
+        </article>
+      </div>
+
+      <!-- Chiffres repères (source : WEF, Future of Jobs Report 2025) -->
+      <h3>Chiffres repères : le marché du travail de 2025 à 2030</h3>
+      <div class="chiffres">
+        <figure>
+          <strong>170 M</strong>
+          <figcaption>d'emplois créés d'ici 2030 (14 % de l'emploi actuel)</figcaption>
+        </figure>
+        <figure>
+          <strong>92 M</strong>
+          <figcaption>d'emplois supprimés (8 % de l'emploi actuel)</figcaption>
+        </figure>
+        <figure>
+          <strong>+78 M</strong>
+          <figcaption>de créations nettes d'emplois (+7 %)</figcaption>
+        </figure>
+        <figure>
+          <strong>39 %</strong>
+          <figcaption>des compétences d'un travailleur transformées ou obsolètes</figcaption>
+        </figure>
+      </div>
+      <p class="source-note">
+        Source : Forum économique mondial, <em>The Future of Jobs Report 2025</em> (enquête auprès de plus de
+        1 000 employeurs, projections 2025-2030). Ces chiffres couvrent l'ensemble des facteurs de
+        transformation du marché du travail, pas uniquement l'IA.
+      </p>
+    </section>
+
+    <!-- =================== SECTION : TABLEAU DES TROIS CATÉGORIES =================== -->
+    <section id="categories" class="conteneur">
+      <div class="contenu-section">
+        <h2>Les trois catégories de métiers</h2>
+        <p>Chaque ligne du tableau présente une catégorie. Le lien de la dernière colonne ouvre la page détaillée.</p>
+
+        <!-- Véritable tableau HTML : table, caption, thead, tbody, tr, th, td -->
+        <table>
+          <caption>Tableau récapitulatif des trois catégories de métiers touchés par l'IA</caption>
+          <thead>
+            <tr>
+              <th scope="col">Catégorie</th>
+              <th scope="col">Description</th>
+              <th scope="col">Exemples de métiers</th>
+              <th scope="col">Accéder</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="cat-disparition" data-label="Catégorie">
+                <strong>1. Métiers menacés</strong>
+                Voie de disparition
+              </td>
+              <td data-label="Description">
+                Des métiers largement fondés sur la saisie et les tâches répétitives, dont une grande part peut
+                être automatisée par l'OCR avancé, les agents conversationnels et la RPA. On parle surtout de
+                forte réduction de certaines fonctions plutôt que d'une disparition totale.
+              </td>
+              <td data-label="Exemples de métiers">
+                <ul>
+                  <li>Opérateur de saisie de données</li>
+                  <li>Agent de centre d'appels (demandes répétitives)</li>
+                  <li>Employé de traitement administratif répétitif</li>
+                  <li>Agent de transcription</li>
+                </ul>
+              </td>
+              <td data-label="Accéder"><a class="bouton-table" href="disparition.html">Voir la catégorie</a></td>
+            </tr>
+
+            <tr>
+              <td class="cat-transformation" data-label="Catégorie">
+                <strong>2. Métiers en transformation</strong>
+                Hybridation humain–machine
+              </td>
+              <td data-label="Description">
+                Des métiers qui ne disparaissent pas mais dont les missions évoluent : l'IA devient un outil
+                d'assistance, de productivité et d'aide à la décision, sous le contrôle d'un professionnel.
+              </td>
+              <td data-label="Exemples de métiers">
+                <ul>
+                  <li>Radiologue</li>
+                  <li>Développeur web (vibe coding)</li>
+                  <li>Enseignant</li>
+                  <li>Comptable</li>
+                </ul>
+              </td>
+              <td data-label="Accéder"><a class="bouton-table" href="transformation.html">Voir la catégorie</a></td>
+            </tr>
+
+            <tr>
+              <td class="cat-emergence" data-label="Catégorie">
+                <strong>3. Nouveaux métiers</strong>
+                Fonctions émergentes
+              </td>
+              <td data-label="Description">
+                Des fonctions créées par l'IA elle-même pour concevoir, évaluer, auditer et encadrer ces systèmes.
+                Certains intitulés sont encore en cours de définition et ne sont pas des professions standardisées.
+              </td>
+              <td data-label="Exemples de métiers">
+                <ul>
+                  <li>Ingénieur en prompt</li>
+                  <li>Éthicien de l'IA</li>
+                  <li>Auditeur d'algorithmes</li>
+                  <li>Spécialiste en gouvernance de l'IA</li>
+                  <li>Ingénieur en Machine Learning</li>
+                </ul>
+              </td>
+              <td data-label="Accéder"><a class="bouton-table" href="emergence.html">Voir la catégorie</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================== FOOTER =================== -->
+  <footer>
+    <div class="colonnes">
+
+      <div class="colonne">
+        <h2>Le projet</h2>
+        <p>
+          Mini-projet de Programmation Web 1 (année universitaire 2026-2027) : un site statique réalisé
+          uniquement avec HTML5 et CSS3 pour présenter l'impact de l'intelligence artificielle sur les métiers.
+        </p>
+      </div>
+
+      <div class="colonne">
+        <h2>Ressources externes</h2>
+        <ul>
+          <li><a href="https://www.ilo.org/global/about-the-ilo/newsroom/news/WCMS_890740/lang--en/index.htm" target="_blank" rel="noopener">OIT : l'IA générative va plutôt augmenter les emplois que les détruire (2023)</a></li>
+          <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener">Forum économique mondial : Future of Jobs Report 2025</a></li>
+          <li><a href="https://oecd.ai/" target="_blank" rel="noopener">OCDE.AI : observatoire des politiques d'IA</a></li>
+          <li><a href="https://www.unesco.org/en/artificial-intelligence" target="_blank" rel="noopener">UNESCO : intelligence artificielle</a></li>
+        </ul>
+      </div>
+
+      <div class="colonne">
+        <h2>Navigation</h2>
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="disparition.html">Métiers menacés</a></li>
+          <li><a href="transformation.html">Métiers en transformation</a></li>
+          <li><a href="emergence.html">Nouveaux métiers</a></li>
+        </ul>
+      </div>
+
+      <div class="colonne">
+        <h2>Sources utilisées</h2>
+        <p>
+          OIT (2023, 2025), Forum économique mondial (2025), OCDE et UNESCO. Le détail des références
+          figure dans le fichier <code>README.txt</code>.
+        </p>
+      </div>
+    </div>
+
+    <p class="bas"><small>© 2026-2027 — Mini-projet HTML5 / CSS3 — Contenu à but pédagogique.</small></p>
+  </footer>
+
+</body>
+</html>
